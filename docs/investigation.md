@@ -24,4 +24,12 @@ Counted purchases, missing IDs and repeats, then listed the most repeated IDs wi
 | One row per ID, user and amount | 320 | 21,518 | Merges two identical genuine orders |
 
 ## 5. Fix
-I chose one row per order ID, user and amount, keeping the earliest. Purchases with no ID are all kept. It removes 320 rows: the 317 above plus 3
+I chose one row per order ID, user and amount, keeping the earliest. Purchases with no ID are all kept. It removes 320 rows: the 317 above plus 3 same-user repeats inside shared IDs.
+
+## 6. Proof it worked
+`assert_no_repeat_purchases` passes. Build: 14 passed, 2 warnings, 0 errors.
+
+| | Before | After |
+|---|---|---|
+| Purchases | 5,692 | 5,372 |
+| Revenue (USD) | 362,165 | 340,647 |
