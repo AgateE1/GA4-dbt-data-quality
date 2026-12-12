@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_purchases
+    description: One row per purchase event.
+    columns:
+      - name: purchase_key
+        description: Hash of user and event timestamp.
+        data_tests:
+          - unique
+          - not_null
+      - name: transaction_id
+        description: Order ID sent by the website. "(not set)" is treated as empty.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: revenue_usd
+        description: Order revenue in US dollars, as recorded on the purchase event.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: item_revenue_usd
+        description: Sum of revenue across the item lines of the same purchase.
+
+  - name: fct_daily_sales
+    description: Daily sales metrics.
+    columns:
+      - name: order_date
+        data_tests:
+          - unique
+          - not_null
+      - name: purchase_events
+        description: Count of purchase events, including any without an order ID.
+      - name: identified_orders
+        description: Count of distinct order IDs.
+      - name: purchases_missing_id
+        description: Purchase events with no usable order ID.
+      - name: revenue_usd
+        description: Sum of revenue on purchase events. Duplicates are not removed yet.
+      - name: average_order_value_usd
+        description: Revenue divided by the number of purchase events that have revenue.

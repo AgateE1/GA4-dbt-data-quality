@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_ga4__events
+    description: GA4 events with nested fields flattened. One row per event.
+    columns:
+      - name: event_name
+        data_tests:
+          - not_null
+      - name: user_pseudo_id
+        data_tests:
+          - not_null
+  - name: stg_ga4__purchase_items
+    description: Item lines from purchase events. One row per item per purchase.
+    columns:
+      - name: event_key
+        data_tests:
+          - not_null

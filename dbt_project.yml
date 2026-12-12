@@ -1,0 +1,18 @@
+name: ga4_shop
+version: "1.0.0"
+config-version: 2
+profile: ga4_shop
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  start_date: "20201101"
+  end_date: "20210131"
+
+models:
+  ga4_shop:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
