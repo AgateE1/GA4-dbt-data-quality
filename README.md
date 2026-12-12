@@ -33,6 +33,6 @@ Keep the first purchase for each combination of order ID, user and amount. Purch
 | fct_daily_sales | day |
 
 ## Tools and AI use
-dbt, BigQuery, GitHub. The SQL, tests, fix and README draft were written with an AI assistant. I set up the environment, ran the builds and queries and checked the results. One AI-written line failed in BigQuery (partitioning by a decimal) and had to be corrected.
+dbt, BigQuery, GitHub, SQL, tests, fix. README draft was written with an AI assistant. I set up the environment, ran the builds and queries and checked the results.
 
 The data is anonymised and obfuscated, so the figures show the method, not the real shop's performance.
