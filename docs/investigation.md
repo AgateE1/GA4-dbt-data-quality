@@ -1,21 +1,27 @@
-# Investigation
-
-Pick one warning from `dbt build` and follow it to its source.
+# Investigation: repeated order IDs
 
 ## 1. What failed
-Test name and number of rows:
+`unique_fct_purchases_transaction_id` warned: 326 order IDs appeared more than once (335 extra rows).
 
 ## 2. What I looked at
-Queries I ran (paste them):
+Counted purchases, missing IDs and repeats, then listed the most repeated IDs with users, amounts and timestamps. Then grouped every repeated ID by pattern:
+
+| Pattern | IDs | Extra rows | Revenue beyond first (USD) |
+|---|---|---|---|
+| Same user, same amount | 311 | 317 | 21,306 |
+| Different users share an ID | 15 | 18 | 842 |
 
 ## 3. Cause
-What I can show, and what I am only guessing:
+**What the data shows:** most repeats have the same user and amount. Some IDs are used by different users.
+
+**What I am guessing:** the same-user repeats are one order recorded more than once, for example by a page reload. The data does not confirm why.
 
 ## 4. Options
-At least two ways to handle it, and what each would do to revenue and orders:
+| Option | Rows removed | Revenue removed (USD) | Risk |
+|---|---|---|---|
+| Keep everything | 0 | 0 | Revenue likely overstated |
+| One row per order ID | 335 | about 22,148 | Deletes other users' orders |
+| One row per ID, user and amount | 320 | 21,518 | Merges two identical genuine orders |
 
 ## 5. Fix
-What I changed and why:
-
-## 6. Proof it worked
-Test result and totals before and after:
+I chose one row per order ID, user and amount, keeping the earliest. Purchases with no ID are all kept. It removes 320 rows: the 317 above plus 3
