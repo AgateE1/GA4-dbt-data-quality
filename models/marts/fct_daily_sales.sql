@@ -2,7 +2,7 @@
 select
     order_date,
     count(*) as purchase_events,
-    count(distinct transaction_id) as identified_orders,
+    countif(transaction_id is not null) as identified_orders,
     countif(is_missing_transaction_id) as purchases_missing_id,
     sum(revenue_usd) as revenue_usd,
     safe_divide(sum(revenue_usd), countif(revenue_usd is not null)) as average_order_value_usd

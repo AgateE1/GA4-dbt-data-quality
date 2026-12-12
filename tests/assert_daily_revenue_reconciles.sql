@@ -1,8 +1,7 @@
--- Fails if the daily table loses or adds revenue compared with the raw events.
+-- Fails if the daily table loses or adds revenue compared with fct_purchases.
 with source_total as (
     select round(sum(revenue_usd), 2) as revenue
-    from {{ ref('stg_ga4__events') }}
-    where event_name = 'purchase'
+    from {{ ref('fct_purchases') }}
 ),
 
 mart_total as (
